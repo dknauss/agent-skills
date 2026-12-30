@@ -17,8 +17,10 @@ a stored value, a screenshot); anything not checked is written down as NOT RUN.
    changes to workflows and tests.
 2. **CI must pass.** Each repository's ruleset requires a pull request and the
    status checks, pinned to GitHub Actions so nobody can fake one with a commit
-   status, with no bypass, no force pushes and no branch deletion. Only Dan
-   can create `v*` tags.
+   status, with no force pushes and no branch deletion. Dan's admin role can
+   bypass the ruleset only through a pull request, so he can merge past a
+   failing check, but nobody can push straight to the branch. Only Dan can
+   create `v*` tags.
 3. **Secrets live only in release environments, and Dan approves each run.**
    A repository-level secret can be read by any workflow on any branch the
    moment that branch is pushed, before any pull request exists. Agent sessions
@@ -79,6 +81,30 @@ settings changes; a session can't read a secret held in an environment.
 Probe files say who the tester was, and git can't prove it. A builder session
 could also post its own reviewer's brief, since every session is Dan on
 GitHub. Both are covered by Dan reading the pull request before he merges.
+
+Local agents are Dan too. Codex, Claude Code, and any other agent on Dan's Mac
+use his `gh` login, an admin token with `repo` and `workflow` scopes. With it,
+an agent can create a release tag, approve its own deploy run, edit or delete
+the rulesets, and delete workflow runs and their logs. The rules bind local
+agents by instruction, just as they bind cloud sessions. Three changes would
+tighten that, each with a cost:
+
+- **A separate token for agents.** A fine-grained token with Contents and Pull
+  requests write access and no Administration, kept out of the shell where
+  Dan's admin login lives. This is the only change that closes the gap. It
+  means a second token to create, rotate, and keep apart.
+- **Prevent self-review on release environments**, so whoever starts a deploy
+  can't approve it. With Dan as the only reviewer, this needs a second
+  reviewer or account.
+- **A separate SSH user or deploy key per agent**, so every push shows who
+  made it.
+
+For now Dan has chosen the bottleneck instead. Every change reaches the
+default branch through a pull request he merges, every release waits for his
+approval, and he checks afterwards what ran. That doesn't stop an agent
+holding his token. It makes what the agent did visible, provided the check
+uses records the token can't erase: the repository's activity view and, for a
+repository in an organization, the organization's audit log.
 
 ## Where this came from
 
