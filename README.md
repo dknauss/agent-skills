@@ -35,6 +35,7 @@ Agent Skills solve this by giving AI assistants **expert-level WordPress knowled
 | **wp-wpcli-and-ops** | WP-CLI commands, automation, multisite, search-replace |
 | **wp-performance** | Profiling, caching, database optimization, Server-Timing |
 | **wp-phpstan** | PHPStan static analysis for WordPress projects (config, baselines, WP-specific typing) |
+| **wp-phpcs-security** | Security-only PHPCS for plugins/themes: WPCS escaping, nonces, SQL, i18n, PHP compatibility, plus VariableAnalysis; CI and local runs |
 | **wp-playground** | WordPress Playground for instant local environments |
 | **wp-lab-pass** | Verify a change against a real local WordPress site: instrument the side effect, toggle environment states, check evidence |
 | **wpds** | WordPress Design System |
