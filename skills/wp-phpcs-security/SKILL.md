@@ -83,6 +83,9 @@ Add a step after `composer install` that runs `composer security`. PHPCS exits n
 - Hundreds of `UnusedVariable` on hook callbacks: `allowUnusedFunctionParameters` isn't set.
 - `UndefinedVariable` for `$attributes`, `$content`, `$block` in block `render.php`, or `$args` / `$assoc_args` in WP-CLI eval files: WordPress supplies them. Exclude that one code for those paths (reference has the snippet).
 - `RemoteRequestTimeout` misses a timeout: the VIP sniff only reads literal numbers, not constants or filtered values.
+- A `phpcs:ignore` above a multi-line `wp_remote_get()` call doesn't silence `RemoteRequestTimeout`: the hit is on the `'timeout' =>` line, so put the ignore directly above that array element.
+- `composer security` aborts as root with "no plugin should be loaded if running as super user": set `COMPOSER_ALLOW_SUPERUSER=1` for `install` and the script, or set `installed_paths` by hand.
+- Themes or plugins that deploy from git: add `composer.json` and `phpcs.xml.dist` to `.gitattributes` `export-ignore` and `vendor/` to `.gitignore`, so dev files don't ship.
 
 ## Escalation
 
