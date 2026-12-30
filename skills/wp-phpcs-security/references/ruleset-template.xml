@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!--
+	WordPress security PHPCS ruleset (wp-phpcs-security skill).
+	Fill in: <file> paths, TEXT-DOMAIN, and testVersion from "Requires PHP".
+-->
+<ruleset name="Project security">
+	<description>WordPress security, database, i18n, PHP compatibility and variable checks only. Formatting rules are left out on purpose: they find no bugs and would touch every file.</description>
+
+	<!-- First-party PHP only. Plugin example; for a theme use functions.php, inc/, patterns/ etc. -->
+	<file>plugin-main-file.php</file>
+	<file>includes</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/build/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg value="sp"/>
+
+	<!-- Escaping, sanitizing, nonces, safe redirects. -->
+	<rule ref="WordPress.Security"/>
+
+	<!-- Raw SQL must go through $wpdb->prepare(). -->
+	<rule ref="WordPress.DB.PreparedSQL"/>
+	<rule ref="WordPress.DB.PreparedSQLPlaceholders"/>
+	<rule ref="WordPress.DB.RestrictedClasses"/>
+	<rule ref="WordPress.DB.RestrictedFunctions"/>
+
+	<!-- Dangerous PHP. -->
+	<rule ref="WordPress.PHP.DontExtract"/>
+	<rule ref="WordPress.PHP.RestrictedPHPFunctions"/>
+	<rule ref="WordPress.PHP.DiscouragedPHPFunctions">
+		<properties>
+			<property name="exclude" type="array">
+				<element value="urlencode"/>
+				<element value="runtime_configuration"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="Squiz.PHP.Eval"/>
+	<rule ref="Generic.PHP.BacktickOperator"/>
+
+	<!-- Four checks from WordPress VIP's standard, one by one (its hosting rules don't fit a general plugin). -->
+	<rule ref="WordPressVIPMinimum.Security.ExitAfterRedirect"/>
+	<rule ref="WordPressVIPMinimum.Security.ProperEscapingFunction"/>
+	<rule ref="WordPressVIPMinimum.Hooks.AlwaysReturnInFilter"/>
+	<rule ref="WordPressVIPMinimum.Performance.RemoteRequestTimeout"/>
+
+	<!-- Unused and undefined variables (typos, leftovers). -->
+	<rule ref="VariableAnalysis.CodeAnalysis.VariableAnalysis">
+		<properties>
+			<!-- Hook and filter callbacks take parameters WordPress fixes; not every callback uses them. -->
+			<property name="allowUnusedFunctionParameters" value="true"/>
+			<!-- Functions like wp_parse_str() and preg_match() fill variables by reference. -->
+			<property name="allowWordPressPassByRefFunctions" value="true"/>
+		</properties>
+	</rule>
+	<!-- WordPress supplies $attributes, $content and $block to block render files, and $args to WP-CLI eval-file scripts.
+	     Skip only the undefined-variable code there; unused variables are still checked. -->
+	<rule ref="VariableAnalysis.CodeAnalysis.VariableAnalysis.UndefinedVariable">
+		<exclude-pattern>*/blocks/*/render.php</exclude-pattern>
+		<exclude-pattern>*/build/*/render.php</exclude-pattern>
+	</rule>
+
+	<!-- Translatable strings use the project's text domain and carry translator comments. -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="TEXT-DOMAIN"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Match "Requires PHP". -->
+	<config name="testVersion" value="7.4-"/>
+	<rule ref="PHPCompatibilityWP"/>
+</ruleset>
