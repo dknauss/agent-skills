@@ -103,8 +103,11 @@ For now Dan has chosen the bottleneck instead. Every change reaches the
 default branch through a pull request he merges, every release waits for his
 approval, and he checks afterwards what ran. That doesn't stop an agent
 holding his token. It makes what the agent did visible, provided the check
-uses records the token can't erase: the repository's activity view and, for a
-repository in an organization, the organization's audit log.
+reads GitHub's records soon after the run, not the agent's report. Those
+records aren't out of the token's reach. A token that can delete a repository
+takes its activity view with it. For a repository in an organization, the
+organization's audit log still records the deletion, and keeps 180 days of
+events.
 
 ## Where this came from
 
