@@ -43,6 +43,8 @@ Route by intent even if repo kind is broad (like `wp-site`):
   - Route → `wp-testing` (planned).
 - **PHPStan / static analysis / phpstan.neon / phpstan-baseline.neon**
   - Route → `wp-phpstan`.
+- **PHPCS / WPCS / phpcs.xml / VariableAnalysis / unused or undefined variables**
+  - Route → `wp-phpcs-security`.
 - **Performance / caching / query profiling / editor slowness**
   - Route → `wp-performance`.
 - **Security / nonces / capabilities / sanitization/escaping / uploads**

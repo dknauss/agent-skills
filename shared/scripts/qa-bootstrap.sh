@@ -2,8 +2,9 @@
 # qa-bootstrap.sh: set up a repository for the QA and AI-testing process.
 #
 # Does the parts an agent can't (and shouldn't be able to) do for itself:
-#   1. A ruleset on the default branch with an EMPTY bypass list: pull request
-#      required, required status checks, no force pushes, no deletion.
+#   1. A ruleset on the default branch: pull request required, required status
+#      checks, no force pushes, no deletion. Admins can bypass only through a
+#      pull request, so nobody can push straight to the branch.
 #   2. Lists anyone else who can push or merge: Dan merges, nobody else, so an
 #      agent account with Write is a way around that and should go.
 #   3. A tag ruleset on v* that only admins can bypass, so an agent with Write
@@ -281,7 +282,7 @@ ruleset="$(jq -n --arg name "$RULESET_NAME" --argjson checks "$checks_json" --ar
 	name: $name,
 	target: "branch",
 	enforcement: "active",
-	bypass_actors: [],
+	bypass_actors: [ { actor_id: 5, actor_type: "RepositoryRole", bypass_mode: "pull_request" } ],
 	conditions: { ref_name: { include: ["~DEFAULT_BRANCH"], exclude: [] } },
 	rules: ([
 		{ type: "deletion" },
@@ -298,7 +299,7 @@ ruleset="$(jq -n --arg name "$RULESET_NAME" --argjson checks "$checks_json" --ar
 		} }] else [] end))
 }')"
 
-say "1. Ruleset \"$RULESET_NAME\" with an empty bypass list"
+say "1. Ruleset \"$RULESET_NAME\": admins bypass only through a pull request"
 if [ "$is_fork" = "true" ]; then
 	say "   Fork: only deletion and force pushes are blocked, so Sync fork still works. Work happens"
 	say "   on topic branches and goes upstream; upstream CI and review are the checks."

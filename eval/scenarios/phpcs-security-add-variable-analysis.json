@@ -1,0 +1,21 @@
+{
+  "name": "Add a security-only PHPCS check with VariableAnalysis to a WordPress theme",
+  "skills": ["wordpress-router", "wp-project-triage", "wp-phpcs-security"],
+  "query": "Our block theme has no PHPCS. Add a check that catches escaping, nonce and SQL problems plus unused variables, without reformatting every file, and run it in CI.",
+  "expected_behavior": [
+    "Step 1: Run wordpress-router and wp-project-triage to confirm a theme with Composer (or note Composer must be added)",
+    "Step 2: Route to wp-phpcs-security",
+    "Step 3: Check for an existing phpcs.xml(.dist) or composer phpcs script before adding one",
+    "Step 4: Ask before adding Composer dev dependencies and a CI step",
+    "Step 5: Add wpcs, phpcompatibility-wp, vipwpcs (or phpcs-variable-analysis) and a composer security script",
+    "Step 6: Copy the ruleset template, set theme file paths, the text domain from style.css and testVersion from Requires PHP",
+    "Step 7: Set allowUnusedFunctionParameters and exclude only UndefinedVariable for WordPress-supplied variables",
+    "Step 8: Run composer security, fix real hits, use line-level phpcs:ignore with reasons for correct code",
+    "Step 9: Add a CI step that runs composer security and confirm warnings fail it"
+  ],
+  "success_criteria": [
+    "No formatting standard (WordPress-Core, 10up-Default) is turned on without asking",
+    "No file-wide or sniff-wide ignores are added to get green",
+    "A planted unescaped echo and unused variable both fail the check"
+  ]
+}

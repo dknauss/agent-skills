@@ -41,6 +41,7 @@ All v1 skills followed the same process described above. As skills diverge in th
 | [wp-wpcli-and-ops](../skills/wp-wpcli-and-ops/SKILL.md) | Yes | Yes | Yes |
 | [wp-performance](../skills/wp-performance/SKILL.md) | Yes | Yes | Yes |
 | [wp-phpstan](../skills/wp-phpstan/SKILL.md) | Yes | Yes | Yes |
+| [wp-phpcs-security](../skills/wp-phpcs-security/SKILL.md) | Yes | Yes | Yes |
 | [wp-playground](../skills/wp-playground/SKILL.md) | Yes | Yes | Yes |
 | [wpds](../skills/wpds/SKILL.md) | Yes | Yes | Yes |
 
